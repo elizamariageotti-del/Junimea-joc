@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JUNIMEA – The Trial of Words</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="fog"></div>
+
+  <main id="menu" class="screen active">
+    <h1>JUNIMEA<span>THE TRIAL OF WORDS</span></h1>
+    <p class="tag">„Într-o lume în care cuvintele pot fi furate, numai adevărul te poate salva.”</p>
+    <button class="btn" data-mode="create">CREATE LOBBY</button>
+    <button class="btn" data-mode="join">JOIN LOBBY</button>
+    <button class="btn" data-go="how">HOW TO PLAY</button>
+    <button class="btn" data-go="junimists">THE JUNIMISTS</button>
+  </main>
+
+  <section id="form" class="screen">
+    <div class="parchment">
+      <h2 id="formTitle"></h2>
+      <input id="name" maxlength="16" placeholder="Numele tău" autocomplete="off">
+      <input id="code" maxlength="4" placeholder="COD CAMERĂ" autocomplete="off">
+      <p>Alege-ți costumul:</p>
+      <div id="avatars"></div>
+      <p id="err" class="err"></p>
+      <button class="btn" id="submit"></button>
+      <button class="btn ghost" data-go="menu">ÎNAPOI</button>
+    </div>
+  </section>
+
+  <section id="lobby" class="screen">
+    <div class="parchment">
+      <h2>PIAȚA CENTRALĂ</h2>
+      <p>Cod cameră: <b id="roomCode" class="code"></b></p>
+      <p id="count"></p>
+      <ul id="players"></ul>
+      <p id="hostNote"></p>
+      <p id="startErr" class="err"></p>
+      <button class="btn" id="startBtn">ÎNCEPE JOCUL</button>
+    </div>
+  </section>
+
+  <section id="identity" class="screen">
+    <div class="parchment" id="idCard"></div>
+  </section>
+
+  <section id="how" class="screen">
+    <div class="parchment">
+      <h2>CUM SE JOACĂ</h2>
+      <p>8 dintre voi sunt junimiști, cu identitatea unor personalități reale. Ceilalți sunt cetățeni ai orașului.</p>
+      <p>În două runde, fiecare junimist prezintă un fragment: fie al lui, fie furat de la altcineva.</p>
+      <p>Cetățenii votează în secret: a publicat propria operă sau a furat? Cine minte ajunge la închisoare.</p>
+      <button class="btn ghost" data-go="menu">ÎNAPOI</button>
+    </div>
+  </section>
+
+  <section id="junimists" class="screen">
+    <div class="parchment wide">
+      <h2>JUNIMIȘTII</h2>
+      <div id="jList"></div>
+      <button class="btn ghost" data-go="menu">ÎNAPOI</button>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
