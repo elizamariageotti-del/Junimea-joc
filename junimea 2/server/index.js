@@ -7,7 +7,7 @@ const JUNIMISTS = require('./data/junimists');
 const CITIZENS = require('./data/citizens');
 
 const MAX_PLAYERS = 28;
-const MIN_PLAYERS = parseInt(process.env.MIN_PLAYERS || '10', 10);
+const MIN_PLAYERS = parseInt(process.env.MIN_PLAYERS || '1', 10);
 const PORT = process.env.PORT || 3000;
 
 const app = express();
